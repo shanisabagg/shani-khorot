@@ -123,7 +123,10 @@
     var ml = qs('[data-menu-label]');
     if (ml) ml.textContent = current ? sectionLabel(current) : T('menu');
     var h1 = qs('#page-h1');
-    if (h1) h1.textContent = sectionLabel(current);
+    if (h1) {
+      var pt = T('pt.' + current);
+      h1.textContent = pt !== 'pt.' + current ? pt : sectionLabel(current);
+    }
 
     var title = T('name') + (current ? ' · ' + sectionLabel(current) : '');
     document.title = title;
@@ -300,6 +303,21 @@
     return null;
   }
 
+  /* Text with **bold** parts, built with text nodes (no innerHTML). */
+  function setRich(el, text) {
+    el.textContent = '';
+    text.split('**').forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2) {
+        var b = document.createElement('strong');
+        b.textContent = part;
+        el.appendChild(b);
+      } else {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
   function mediaPath(w, file) { return 'assets/images/' + w.slug + '/' + file; }
 
   /* Fills `viewerEl` with a work's video, gallery, single image or PDF link.
@@ -454,7 +472,7 @@
         function refresh() {
           h.textContent = I18N.pick(w, 'title');
           var desc = I18N.pick(w, 'description');
-          p.textContent = desc;
+          setRich(p, desc);
           p.hidden = !desc;
           media.update();
         }
@@ -475,7 +493,7 @@
       function refreshOne() {
         titleEl.textContent = I18N.pick(one, 'title');
         var d = I18N.pick(one, 'description');
-        descEl.textContent = d;
+        setRich(descEl, d);
         descEl.hidden = !d;
         m1.update();
       }
@@ -491,14 +509,14 @@
     car.setAttribute('aria-roledescription', 'carousel');
     car.setAttribute('data-i18n-aria', 'car.label');
     car.innerHTML =
-      '<div class="slide"><h2 class="work-title"></h2><div class="viewer"></div><div class="desc-band"></div></div>' +
+      '<div class="slide"><p class="car-count" aria-live="polite"><span dir="ltr"></span></p><h2 class="work-title"></h2><div class="viewer"></div><div class="desc-band"></div></div>' +
       '<div class="car-controls">' +
       '<button type="button" class="car-btn car-prev" data-i18n-aria="car.prev">' + ICON.prev + '</button>' +
       '<ul class="dots"></ul>' +
       '<button type="button" class="car-btn car-next" data-i18n-aria="car.next">' + ICON.next + '</button></div>';
     stack.appendChild(car);
 
-    var slide = qs('.slide', car), cTitle = qs('.work-title', car), cView = qs('.viewer', car),
+    var slide = qs('.slide', car), cCount = qs('.car-count span', car), cTitle = qs('.work-title', car), cView = qs('.viewer', car),
         cDesc = qs('.desc-band', car), controls = qs('.car-controls', car), dotsEl = qs('.dots', car);
     var idx = -1, media = null, dots = [];
 
@@ -515,27 +533,34 @@
     });
     I18N.apply(car);
 
-    /* Largest player that still leaves room for title, description and controls on screen. */
+    /* Largest player that still leaves room for counter, title, description and controls on
+       screen. Title and description keep a comfortable width (up to 680px) even when the
+       player has to be smaller than that. */
     function fit() {
       var maxW = Math.min(car.clientWidth, 1100);
+      var textW = Math.min(maxW, 680);
       var room = car.clientHeight - 24 - controls.offsetHeight - 16;
-      var w = maxW;
+      var w = maxW, sw = maxW;
       for (var i = 0; i < 4; i++) {
-        slide.style.width = w + 'px';
+        slide.style.width = sw + 'px';
+        cView.style.width = w + 'px';
         var chrome = slide.offsetHeight - cView.offsetHeight;
-        var next = Math.max(260, Math.min(maxW, (room - chrome) * 16 / 9));
-        if (Math.abs(next - w) < 2) break;
-        w = next;
+        var nw = Math.max(260, Math.min(maxW, (room - chrome) * 16 / 9));
+        var nsw = Math.max(nw, textW);
+        if (Math.abs(nw - w) < 2 && Math.abs(nsw - sw) < 2) break;
+        w = nw; sw = nsw;
       }
-      slide.style.width = w + 'px';
+      slide.style.width = sw + 'px';
+      cView.style.width = w + 'px';
     }
 
     function text() {
       var w = works[idx];
       cTitle.textContent = I18N.pick(w, 'title');
       var d = I18N.pick(w, 'description');
-      cDesc.textContent = d;
+      setRich(cDesc, d);
       cDesc.hidden = !d;
+      cCount.textContent = (idx + 1) + ' / ' + works.length;
       media.update();
       dots.forEach(function (b, i) {
         b.setAttribute('aria-label', I18N.pick(works[i], 'title'));

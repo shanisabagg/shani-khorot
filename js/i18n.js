@@ -6,6 +6,10 @@
   var STR = {
     he: {
       'name': 'שני סבג',
+      'pt.cinematography-video': 'צילום וידיאו',
+      'pt.directing': 'בימוי עלילתי ודוקומנטרי',
+      'pt.production': 'הפקה',
+      'pt.video-editing': 'עריכה',
       'skip': 'דלגו לתוכן',
       'menu': 'תפריט',
       'nav.aria': 'ניווט ראשי',
@@ -44,6 +48,10 @@
     },
     en: {
       'name': 'Shani Sabag',
+      'pt.cinematography-video': 'Video Cinematography',
+      'pt.directing': 'Narrative and Documentary Directing',
+      'pt.production': 'Production',
+      'pt.video-editing': 'Editing',
       'skip': 'Skip to content',
       'menu': 'Menu',
       'nav.aria': 'Main navigation',

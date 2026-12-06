@@ -10,6 +10,7 @@
   --overlay: rgba(0, 0, 0, 0.55);
 
   --pad: 48px;
+  --pt-h: 64px;
   --header-h: 80px;
   --fs-menu: 15px;
   --fs-name: 64px;
@@ -26,6 +27,7 @@ html[lang="he"] {
 @media (max-width: 899px) {
   :root {
     --pad: 20px;
+    --pt-h: 52px;
     --header-h: 64px;
     --fs-menu: 18px;
     --fs-name: 34px;
@@ -348,13 +350,27 @@ html[lang="en"] .intro-cats { text-transform: uppercase; letter-spacing: 0.08em;
   line-height: 1.6;
   color: var(--muted);
 }
+.page-title {
+  height: var(--pt-h);
+  display: flex;
+  align-items: center;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+html[lang="en"] .page-title { font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: 24px; }
+.page-title ~ .section-intro { margin-top: 0; }
 .container > .section-intro { margin-top: 40px; margin-bottom: 20px; }
-.work-desc { margin: 0 0 24px; max-width: 70ch; font-size: 19px; line-height: 1.6; }
+.work-desc { margin: 0 0 24px; max-width: 70ch; font-size: 19px; line-height: 1.6; color: var(--muted); }
+.work-desc strong { font-weight: 700; color: var(--ink); }
+.desc-band strong { font-weight: 700; }
 .work-block .work-title { margin-top: 0; margin-bottom: 10px; }
 .stage .work-title { margin-bottom: 12px; }
 @media (max-width: 899px) {
   .section-intro { font-size: 16px; }
   .container > .section-intro { margin-top: 24px; }
+  .page-title { font-size: 22px; }
+  html[lang="en"] .page-title { font-size: 13px; font-stretch: 100%; letter-spacing: 0.04em; }
   .work-desc { font-size: 17px; }
 }
 .work-title { margin-top: 20px; }
@@ -392,7 +408,7 @@ html[lang="en"] .work-title { font-weight: 800; font-stretch: 125%; text-transfo
 @media (max-width: 899px) { .viewer.viewer-gallery { margin-inline: 0; } }
 /* Carousel (video pages): one work at a time, sized to fit the screen */
 .carousel {
-  height: calc(100dvh - var(--header-h));
+  height: calc(100dvh - var(--header-h) - var(--pt-h));
   min-height: 420px;
   display: flex;
   flex-direction: column;
@@ -400,14 +416,15 @@ html[lang="en"] .work-title { font-weight: 800; font-stretch: 125%; text-transfo
   justify-content: center;
   padding-block: 12px;
 }
-.carousel .slide { display: flow-root; max-width: 100%; }
+.carousel .slide { display: flow-root; max-width: 100%; text-align: center; }
 .carousel .work-title { margin: 0 0 12px; }
-.carousel .viewer { aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
+.car-count { margin: 0 0 4px; font-size: 14px; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+.carousel .viewer { aspect-ratio: 16 / 9; position: relative; overflow: hidden; margin-inline: auto; max-width: 100%; }
 .carousel .viewer-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .carousel .viewer-image { display: block; }
 .carousel .viewer-image .zoom-btn { display: block; width: 100%; height: 100%; }
 .carousel .viewer-image img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
-.carousel .desc-band { font-size: 18px; line-height: 1.55; padding: 14px 24px; }
+.carousel .desc-band { font-size: 17px; line-height: 1.5; padding: 10px 24px; }
 .car-controls { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 8px; }
 .car-btn {
   width: 44px; height: 44px;
@@ -424,9 +441,9 @@ html[lang="en"] .work-title { font-weight: 800; font-stretch: 125%; text-transfo
 .dot[aria-current="true"] span { background: var(--ink); }
 @media (max-width: 899px) {
   .carousel { margin-inline: calc(var(--pad) * -1); }
-  .carousel .viewer, .carousel .desc-band { margin-inline: 0; }
-  .carousel .work-title { padding-inline: var(--pad); }
-  .carousel .desc-band { font-size: 16px; padding: 12px var(--pad); }
+  .carousel .desc-band { margin-inline: 0; }
+  .carousel .work-title, .carousel .car-count { padding-inline: var(--pad); }
+  .carousel .desc-band { font-size: 16px; padding: 10px var(--pad); }
 }
 .viewer-empty {
   aspect-ratio: 16 / 9;

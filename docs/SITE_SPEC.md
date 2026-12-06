@@ -49,25 +49,30 @@ The six section pages share one layout. Each is a small HTML file that names its
 - Nothing else between the intro and the footer.
 
 ## Section page
-`<body data-layout="...">` picks one of three layouts. The page h1 is visually hidden and names the section.
+`<body data-layout="...">` picks one of three layouts.
+The page h1 is visible on the four pages that have a page title (set in `js/i18n.js`, keys `pt.<section>`):
+Video Cinematography (צילום וידיאו), Narrative and Documentary Directing (בימוי עלילתי ודוקומנטרי),
+Production (הפקה), Editing (עריכה). On Stills and Graphic Design the h1 is visually hidden and the
+work title (h2) is the visible heading.
 
 ### Carousel (`cinematography-video`, `directing`, `video-editing`)
-- One work at a time: title (h2), 16:9 player, description band (black, light text, centered).
+- One work at a time: counter (`2 / 6`, updates on every change), title (h2), 16:9 player, description band (black, light text, centered).
   Only one iframe exists at a time. A work with only an image (Sparks) shows the image inside the
   same 16:9 frame, uncropped (`object-fit: contain`), and opens the lightbox.
 - Below: round previous / next buttons with one dot per work between them. It wraps around
   (after the last work comes the first, and the reverse). No slide animation.
   In RTL the first work and the previous button are on the right, and the arrows flip.
   Left/Right arrow keys work when focus is inside the carousel (physical direction).
-- Fits the screen: the carousel is `100dvh` minus the header tall, and `js/main.js` (`fit()`) sizes the
-  player so title + player + description + controls are all visible without scrolling
-  (player at most 1100px wide, at least 260px). On phone the player is full width.
+- Fits the screen: the carousel is `100dvh` minus the header and the page title tall, and `js/main.js`
+  (`fit()`) sizes the player so counter + title + player + description + controls are all visible
+  without scrolling (player at most 1100px wide, at least 260px). Title and description keep up to
+  680px width even when the player is narrower. On phone the player is full width.
 - The dots are labelled with the work titles; the selected one is filled (`aria-current`).
 - `#slug` in the URL opens that work; the hash is updated on every change.
 
 ### Stacked (`production`)
 All works one under the other, no arrows or tabs. Each: title, then the description as plain text
-(no band), then the gallery. A section intro line (`SECTION_INTRO` in `works-data.js`) sits above the
+(no band; a part written as `**like this**` in the data is shown bold, used for the award line), then the gallery. A section intro line (`SECTION_INTRO` in `works-data.js`) sits above the
 first title. `#slug` scrolls to that work.
 
 ### Single (`cinematography-stills`, `graphic-design`)
