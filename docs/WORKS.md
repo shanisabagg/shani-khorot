@@ -140,8 +140,8 @@ Tip: the site no longer shows "my role" or credits, so open each description wit
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** תרגיל סוף סמסטר שנה א׳. סיפור ייחודי, עדין ונוגע על בני זוג שחיים יחד עשרות שנים – כמעט באידיליה. אבל עם בוא האזכרה השנתית לבנם היחיד, הפצעים נפתחים שוב. זהו סיפור על אינטימיות זוגית, אך גם על הבדידות. איך אנחנו מתמודדים אחרת, אבל כואבים יחד. על האדם מול בן זוגו, והאדם מול עצמו. על שתיקה, על תפילה ועל אהבה שמסרבת להיגמר.
-- **description_en:** End-of-semester exercise, year 1. A unique, gentle and moving story about a couple who have lived together for decades, almost in idyll. But when the annual memorial for their only son arrives, the wounds open again. It is a story about intimacy as a couple, and also about loneliness. How we cope differently, yet hurt together. About a person facing their partner, and facing themselves. About silence, prayer, and a love that refuses to end.
+- **description_he:** עם בוא האזכרה השנתית לבנם, שמחה וחיים מתמודדים עם השכול והאבל היום יומי.
+- **description_en:** With the annual memorial for their son approaching, Simcha and Chaim cope with bereavement and everyday grief.
 
 ---
 
@@ -222,8 +222,8 @@ Tip: the site no longer shows "my role" or credits, so open each description wit
   - 08.jpg — alt_he: מוניטור מציג גבר בחולצה תכולה מחזיק קלפר / alt_en: A monitor showing a man in a light-blue shirt holding a clapperboard
 - **pdf:** none
 - **thumbnail:** thumb.jpg
-- **description_he:** זוכה פרס הצילום הטוב ביותר לשנת 2026, תחרות קולנוע דרום חדש.
-- **description_en:** Winner of Best Cinematography 2026, New South Cinema competition.
+- **description_he:** הפקתי את הסרט. זוכה פרס הצילום הטוב ביותר לשנת 2026, תחרות קולנוע דרום חדש.
+- **description_en:** I produced the film. Winner of Best Cinematography 2026, New South Cinema competition.
 
 ---
 
