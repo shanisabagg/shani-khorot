@@ -26,8 +26,9 @@ The six section pages share one layout. Each is a small HTML file that names its
 - Each category button opens a dropdown with its two section pages (an arrow after each).
 - On a section page, the active category button reads "Category · Section" (e.g. "צילום · וידאו")
   and the current link in its dropdown is marked (`aria-current="page"`, inverted colors).
-- Contact icons in the header: WhatsApp and Instagram (home also has Facebook), always kept together
+- Contact icons in the header: WhatsApp, Instagram and Facebook, always kept together
   in one group that never wraps apart.
+- The header is sticky (`position: sticky; top: 0`; on home `fixed`), so the icons are always on screen.
 - Dropdowns: real `<button aria-expanded>`; open on click/Enter/Space; close on Escape,
   on a click outside, and when another opens. In RTL they open from the right.
 
@@ -37,7 +38,7 @@ The six section pages share one layout. Each is a small HTML file that names its
 - Section pages: name (links home) and the language button at the other end.
   Home: only the menu button and the language button, over the video.
 - The menu opens a full panel below the header: the three categories as headings, each with its
-  two section links (current one inverted). Contact stays in the footer only.
+  two section links (current one inverted). Contact is not in the header on phone: a slim fixed bar at the bottom of the screen (56px, ink, three 56×56 icons, `.contact-bar`) keeps WhatsApp, Instagram and Facebook one tap away on every page, plus the normal footer.
 
 ## Home (`index.html`)
 - Full-screen intro (`min-height: 100svh`): silent background video loop with a dark overlay
@@ -56,15 +57,15 @@ Production (הפקה), Editing (עריכה). On Stills and Graphic Design the h1
 work title (h2) is the visible heading.
 
 ### Carousel (`cinematography-video`, `directing`, `video-editing`)
-- One work at a time: counter (`2 / 6`, updates on every change), title (h2), 16:9 player, description band (black, light text, centered).
+- One work at a time: title (h2), 16:9 player, description band (black, light text, centered).
   Only one iframe exists at a time. A work with only an image (Sparks) shows the image inside the
   same 16:9 frame, uncropped (`object-fit: contain`), and opens the lightbox.
-- Below: round previous / next buttons with one dot per work between them. It wraps around
+- Below: round previous / next buttons with the counter (`2 / 6`, updates on every change) and one dot per work between them (the dots are hidden on phone, the counter stays). It wraps around
   (after the last work comes the first, and the reverse). No slide animation.
   In RTL the first work and the previous button are on the right, and the arrows flip.
   Left/Right arrow keys work when focus is inside the carousel (physical direction).
 - Fits the screen: the carousel is `100dvh` minus the header and the page title tall, and `js/main.js`
-  (`fit()`) sizes the player so counter + title + player + description + controls are all visible
+  (`fit()`) sizes the player so title + player + description + controls are all visible
   without scrolling (player at most 1100px wide, at least 260px). Title and description keep up to
   680px width even when the player is narrower. On phone the player is full width.
 - The dots are labelled with the work titles; the selected one is filled (`aria-current`).

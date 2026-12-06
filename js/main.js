@@ -83,7 +83,7 @@
     h += '</ul></nav>';
 
     h += '<div class="contact-icons">' + contactLink('whatsapp') + contactLink('instagram') +
-         (isHome ? contactLink('facebook') : '') + '</div>';
+         contactLink('facebook') + '</div>';
     h += '<button type="button" class="lang-btn" data-lang-toggle data-i18n="lang.button" data-i18n-aria="lang.aria"></button>';
     h += '</div>';
 
@@ -105,6 +105,13 @@
     if (!host) return;
     host.innerHTML = '<div class="footer-row" role="group" data-i18n-aria="footer.aria">' +
       contactLink('whatsapp', true) + contactLink('instagram', true) + contactLink('facebook', true) + '</div>';
+
+    /* Phone only: slim fixed bar so contact is always one tap away (CSS hides it on desktop). */
+    var bar = document.createElement('nav');
+    bar.className = 'contact-bar';
+    bar.setAttribute('data-i18n-aria', 'footer.aria');
+    bar.innerHTML = contactLink('whatsapp') + contactLink('instagram') + contactLink('facebook');
+    document.body.appendChild(bar);
   }
 
   function sectionLabel(sectionId) {
@@ -509,9 +516,10 @@
     car.setAttribute('aria-roledescription', 'carousel');
     car.setAttribute('data-i18n-aria', 'car.label');
     car.innerHTML =
-      '<div class="slide"><p class="car-count" aria-live="polite"><span dir="ltr"></span></p><h2 class="work-title"></h2><div class="viewer"></div><div class="desc-band"></div></div>' +
+      '<div class="slide"><h2 class="work-title"></h2><div class="viewer"></div><div class="desc-band"></div></div>' +
       '<div class="car-controls">' +
       '<button type="button" class="car-btn car-prev" data-i18n-aria="car.prev">' + ICON.prev + '</button>' +
+      '<p class="car-count" aria-live="polite"><span dir="ltr"></span></p>' +
       '<ul class="dots"></ul>' +
       '<button type="button" class="car-btn car-next" data-i18n-aria="car.next">' + ICON.next + '</button></div>';
     stack.appendChild(car);
