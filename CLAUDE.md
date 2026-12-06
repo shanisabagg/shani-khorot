@@ -15,6 +15,7 @@ Approved design preview: https://claude.ai/artifact/HTw3kQRrsmXSrLtzoMKy45
 (the bottom row: "Chosen: IBM Plex Sans Hebrew — desktop + phone")
 
 ## How to talk to the owner
+- Always reply in Hebrew. Write all code, comments and file names in English.
 - She is a beginner with code and Git. Explain technical terms in plain words, without talking down.
 - Be a blunt editor: if a piece of work or text is weak, say so and give a one-sentence reason. No empty praise.
 - Keep answers short when no code is needed.
