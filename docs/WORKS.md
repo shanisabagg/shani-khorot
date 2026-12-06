@@ -37,7 +37,6 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/fgSSOEAGHsA
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
 - **description_he:** צילום סרט קצר, שנה ב׳, מכללת ספיר.
 - **description_en:** Cinematography of a short film, year 2, Sapir College.
 
@@ -51,9 +50,8 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/H3_jfKZ7248
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** צילום.
-- **description_en:** Cinematography.
+- **description_he:** צילום קליפ קצר.
+- **description_en:** Cinematography of a short clip.
 
 ---
 
@@ -65,7 +63,6 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/Fbxm6NrcuwA
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
 - **description_he:** צלמת שנייה, צילום לייב אקשן מחרוזת יוונית, פרויקט ראשון מתוך שלוש.
 - **description_en:** Second camera operator, live-action shoot of Greek Medley, first of three projects.
 
@@ -97,7 +94,6 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
   - 18.jpg — alt_he: זוג מחייך מחזיק בקבוקים, ברקע שרשרות אורות / alt_en: Smiling couple holding bottles, string lights behind them
   - 19.jpg — alt_he: אותו זוג צוחק ומביט זה בזה / alt_en: The same couple laughing, looking at each other
 - **pdf:** none
-- **thumbnail:** thumb.jpg
 - **description_he:** none
 - **description_en:** none
 
@@ -111,7 +107,6 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** none
 - **image:** nitzozot.jpg
 - **pdf:** none
-- **thumbnail:** thumb.jpg
 - **description_he:** ליאור, חסיד ברסלב המסרב להתמודד עם מחלת הסרטן, משחרר את רגשותיו באמצעות ריקוד במשחקיית הארקייד. הפרויקט יעלה בהמשך.
 - **description_en:** Lior, a Breslov Hasid who refuses to face his cancer, releases his emotions by dancing in an arcade. The project will be uploaded later.
 
@@ -125,27 +120,12 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/ergs4gdhIxQ
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
 - **description_he:** סיפורם של בני זוג צעירים במהלך דייט בחג הפורים.
 - **description_en:** The story of a young couple on a date during Purim.
 
 ---
 
-## 7. Simcha and Chaim
-- **slug:** simcha-vechaim
-- **sections:** directing
-- **title_he:** שמחה וחיים
-- **title_en:** Simcha and Chaim
-- **video:** https://youtu.be/we0J0zJtZYI
-- **image:** none
-- **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** עם בוא האזכרה השנתית לבנם, שמחה וחיים מתמודדים עם השכול והאבל היום יומי.
-- **description_en:** With the annual memorial for their son approaching, Simcha and Chaim cope with bereavement and everyday grief.
-
----
-
-## 8. Moshia: In the Footsteps of the Magical Spice Shop
+## 7. Moshia: In the Footsteps of the Magical Spice Shop
 - **slug:** moshia
 - **sections:** directing
 - **title_he:** מושיע, בעקבות חנות התבלינים הקסומה
@@ -153,13 +133,12 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/xfdRFe3US5A
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
 - **description_he:** תרגיל דוקומנטרי סוף שנה א׳. במקום קטן באשקלון מסתתרת חנות התבלינים המופלאה של הרב יעיש גיאת. אל החנות מגיעים אנשים בכל הגילאים כדי לפגוש את יעיש. בגילו המופלג ובאישיותו הקוסמת יעיש מסביר פנים לכל אדם ועוזר להם לפתור את בעיות החיים, בעזרת ברכותיו וסודות ידיעתו מתימן על התרופות טבעיות. בסרט ניתן לראות הצצה לחנות הקסומה בעיר.
 - **description_en:** Documentary exercise, end of year 1. In a small place in Ashkelon hides the wonderful spice shop of Rabbi Yaish Giat. People of all ages come to the shop to meet Yaish. In his advanced age and with his charming personality, Yaish welcomes everyone and helps them solve life's problems, with his blessings and the secrets of natural remedies he knows from Yemen. The film offers a glimpse into the magical shop in the city.
 
 ---
 
-## 9. Song of the Prophetesses
+## 8. Song of the Prophetesses
 - **slug:** shirat-hanviot
 - **sections:** directing
 - **title_he:** שירת הנביאות
@@ -167,9 +146,21 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/OPPwRPsqMjw
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
 - **description_he:** לימודי קולנוע שנה א׳. בשבת כלה נהגו להתכנס מספר זמרות תוניסאיות על מנת לשמח את הכלה. שירים אלו נקראו "שירת הנביאים" והם טומנים בתוכם נבואה ומסורת. הצצה קטנה לעולמן של הנשים הצדקניות והשירים המרתקים, וחשיפה לעולם עתיק ומופלא אשר הולך ונעלם.
 - **description_en:** Film studies, year 1. On the Shabbat of a bride, several Tunisian women singers would gather to cheer the bride. These songs were called "the song of the prophets" and they hold prophecy and tradition. A small glimpse into the world of these righteous women and their fascinating songs, and an exposure to an ancient and wonderful world that is slowly disappearing.
+
+---
+
+## 9. Simcha and Chaim
+- **slug:** simcha-vechaim
+- **sections:** directing
+- **title_he:** שמחה וחיים
+- **title_en:** Simcha and Chaim
+- **video:** https://youtu.be/we0J0zJtZYI
+- **image:** none
+- **pdf:** none
+- **description_he:** עם בוא האזכרה השנתית לבנם, שמחה וחיים מתמודדים עם השכול והאבל היום יומי.
+- **description_en:** With the annual memorial for their son approaching, Simcha and Chaim cope with bereavement and everyday grief.
 
 ---
 
@@ -181,34 +172,12 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/4cIIZfBROIU
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
 - **description_he:** במגרש המכוניות השרופות שבמושב תקומה שבעוטף, מגיעים אנשים מכל הארץ והעולם כדי לראות, לשמוע ובעיקר להרגיש הזדהות.
 - **description_en:** At the burned-cars lot in Moshav Tkuma in the Gaza envelope, people come from all over the country and the world to see, to hear and above all to feel solidarity.
 
 ---
 
-## 11. Berish
-- **slug:** beris
-- **sections:** production
-- **title_he:** בעריש
-- **title_en:** Berish
-- **video:** none
-- **images (in this order, folder assets/images/beris/):** 01.jpg, 02.jpg, 03.jpg, 04.jpg, 05.jpg, 06.jpg, 07.jpg
-  - 01.jpg — alt_he: פוסטר הסרט "בעריש": גבר בבגדים שחורים עם עיניים עצומות, מאחוריו חסידים / alt_en: Poster of the film "Berish": a man in black with closed eyes, Hasidic men behind him
-  - 02.jpg — alt_he: צוות מביט במוניטור, מאחוריו קבוצת גברים בכובעים שחורים / alt_en: Crew watching a monitor, a group of men in black hats behind it
-  - 03.jpg — alt_he: מוניטור מציג סצנה, ברקע גברים בכובעים שחורים / alt_en: A monitor showing a scene, men in black hats in the background
-  - 04.jpg — alt_he: תצלום שחור-לבן של פתח מקושת ואדם עומד בחדר מרוצף / alt_en: Black-and-white photo of an arched doorway and a person standing in a tiled room / caption: צילום: חיים אוחיון | Photo: Haim Ohayon
-  - 05.jpg — alt_he: גבר מחייך יושב על כיסא עם אוזניות במסדרון מקושת, כבלים וציוד סביבו / alt_en: Smiling man seated on a chair wearing headphones in an arched corridor, cables and equipment around him
-  - 06.jpg — alt_he: צוות עומד סביב שולחן בבית כנסת, מוניטור בצד שמאל / alt_en: Crew standing around a table in a synagogue, a monitor at the side
-  - 07.jpg — alt_he: צוות ומוניטור במסדרון מקושת בתאורה עמומה / alt_en: Crew and a monitor in an arched corridor in dim light
-- **pdf:** none
-- **thumbnail:** thumb.jpg
-- **description_he:** זוכה פרס ההפקה הטובה ביותר לשנת 2026, תחרות קולנוע דרום חדש.
-- **description_en:** Winner of Best Production 2026, New South Cinema competition.
-
----
-
-## 12. Who Used to Pray to the Cat
+## 11. Who Used to Pray to the Cat
 - **slug:** hatol
 - **sections:** production
 - **title_he:** שהיה מתפלל לחתול
@@ -224,9 +193,28 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
   - 07.jpg — alt_he: מוניטור מציג קלפר בחושך / alt_en: A monitor showing a clapperboard in the dark
   - 08.jpg — alt_he: מוניטור מציג גבר בחולצה תכולה מחזיק קלפר / alt_en: A monitor showing a man in a light-blue shirt holding a clapperboard
 - **pdf:** none
-- **thumbnail:** thumb.jpg
 - **description_he:** הפקת הסרט. זוכה פרס הצילום הטוב ביותר לשנת 2026, תחרות קולנוע דרום חדש.
 - **description_en:** Film production. Winner of Best Cinematography 2026, New South Cinema competition.
+
+---
+
+## 12. Berish
+- **slug:** beris
+- **sections:** production
+- **title_he:** בעריש
+- **title_en:** Berish
+- **video:** none
+- **images (in this order, folder assets/images/beris/):** 01.jpg, 02.jpg, 03.jpg, 04.jpg, 05.jpg, 06.jpg, 07.jpg
+  - 01.jpg — alt_he: פוסטר הסרט "בעריש": גבר בבגדים שחורים עם עיניים עצומות, מאחוריו חסידים / alt_en: Poster of the film "Berish": a man in black with closed eyes, Hasidic men behind him
+  - 02.jpg — alt_he: צוות מביט במוניטור, מאחוריו קבוצת גברים בכובעים שחורים / alt_en: Crew watching a monitor, a group of men in black hats behind it
+  - 03.jpg — alt_he: מוניטור מציג סצנה, ברקע גברים בכובעים שחורים / alt_en: A monitor showing a scene, men in black hats in the background
+  - 04.jpg — alt_he: תצלום שחור-לבן של פתח מקושת ואדם עומד בחדר מרוצף / alt_en: Black-and-white photo of an arched doorway and a person standing in a tiled room / caption: צילום: חיים אוחיון | Photo: Haim Ohayon
+  - 05.jpg — alt_he: גבר מחייך יושב על כיסא עם אוזניות במסדרון מקושת, כבלים וציוד סביבו / alt_en: Smiling man seated on a chair wearing headphones in an arched corridor, cables and equipment around him
+  - 06.jpg — alt_he: צוות עומד סביב שולחן בבית כנסת, מוניטור בצד שמאל / alt_en: Crew standing around a table in a synagogue, a monitor at the side
+  - 07.jpg — alt_he: צוות ומוניטור במסדרון מקושת בתאורה עמומה / alt_en: Crew and a monitor in an arched corridor in dim light
+- **pdf:** none
+- **description_he:** הפקת הסרט, זוכה פרס ההפקה הטובה ביותר לשנת 2026, תחרות קולנוע דרום חדש.
+- **description_en:** Production of the film, winner of Best Production 2026, New South Cinema competition.
 
 ---
 
@@ -238,7 +226,6 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/aDo5GIO708M
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
 - **description_he:** עריכת סרטון וידיאו ארט.
 - **description_en:** Editing of a video art piece.
 
@@ -252,7 +239,6 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/H3_jfKZ7248
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
 - **description_he:** עריכת קליפ יום הולדת 60.
 - **description_en:** Editing of the 60th birthday clip.
 
@@ -266,7 +252,6 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/iNL49CUhzC0
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
 - **description_he:** וידיאו ארט - תרגיל במסגרת הלימודים.
 - **description_en:** Video art - exercise as part of the studies.
 
@@ -280,7 +265,6 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **video:** https://youtu.be/cAYJ3p4s5ZI
 - **image:** none
 - **pdf:** none
-- **thumbnail:** none (YouTube thumbnail is used)
 - **description_he:** הביתה - תרגיל קצר במסגרת הלימודים.
 - **description_en:** Home - short exercise as part of the studies.
 
@@ -302,7 +286,6 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
   - 07.png — alt_he: מודעה למחנון עם שלט עץ, תאריכים ומחירים / alt_en: Flyer for a Machanon camp with a wooden sign, dates and prices
   - 08.png — alt_he: לוח פעילויות שבועי עם קישוטי חנוכה / alt_en: Weekly activity schedule with Hanukkah decorations
 - **pdf:** none
-- **thumbnail:** thumb.jpg
 - **description_he:** none
 - **description_en:** none
 

@@ -221,12 +221,12 @@
       root.setAttribute('data-i18n-aria', 'lb.label');
       root.innerHTML =
         '<div class="lb-stage"><img class="lb-img" alt=""><p class="lb-cap"></p></div>' +
-        '<p class="lb-count" dir="ltr" aria-live="polite"></p>' +
+        '<p class="lb-count" aria-live="polite"><span dir="ltr"></span></p>' +
         '<button type="button" class="lb-btn lb-close" data-i18n-aria="lb.close">' + ICON.close + '</button>' +
         '<button type="button" class="lb-btn lb-prev" data-i18n-aria="lb.prev">' + ICON.prev + '</button>' +
         '<button type="button" class="lb-btn lb-next" data-i18n-aria="lb.next">' + ICON.next + '</button>';
       document.body.appendChild(root);
-      imgEl = qs('.lb-img', root); capEl = qs('.lb-cap', root); countEl = qs('.lb-count', root);
+      imgEl = qs('.lb-img', root); capEl = qs('.lb-cap', root); countEl = qs('.lb-count span', root);
       closeB = qs('.lb-close', root); prevB = qs('.lb-prev', root); nextB = qs('.lb-next', root);
       closeB.addEventListener('click', close);
       prevB.addEventListener('click', function () { go(-1); });
@@ -298,12 +298,6 @@
     m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
     if (m) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
     return null;
-  }
-
-  /* YouTube poster frame, used when a work has no thumbnail file of its own. */
-  function ytThumb(url) {
-    var m = (url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})/);
-    return m ? 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg' : '';
   }
 
   function mediaPath(w, file) { return 'assets/images/' + w.slug + '/' + file; }
@@ -406,15 +400,13 @@
   }
 
   function initSection() {
-    var viewer = qs('#viewer');
-    if (!viewer) return;
-    var stage = qs('#stage'), titleEl = qs('#work-title'), descEl = qs('#work-desc'),
-        introEl = qs('#section-intro'), stack = qs('#stack'), stripArea = qs('.strip-area'),
-        strip = qs('#strip'), prevBtn = qs('#strip-prev'), nextBtn = qs('#strip-next'),
-        controls = qs('.strip-controls');
+    var stage = qs('#stage');
+    if (!stage) return;
+    var titleEl = qs('#work-title'), introEl = qs('#section-intro'), viewer = qs('#viewer'),
+        descEl = qs('#work-desc'), stack = qs('#stack');
 
     var works = (window.WORKS || []).filter(function (w) { return w.sections.indexOf(current) > -1; });
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var layout = body.getAttribute('data-layout') || 'single';
 
     function updateIntro() {
       var i = (window.SECTION_INTRO || {})[current];
@@ -425,7 +417,7 @@
     document.addEventListener('langchange', updateIntro);
 
     if (!works.length) {
-      stage.hidden = stripArea.hidden = true;
+      stage.hidden = true;
       var note = document.createElement('p');
       note.className = 'empty-note';
       note.setAttribute('data-i18n', 'strip.empty');
@@ -434,9 +426,17 @@
       return;
     }
 
-    /* Stacked layout (Production): every work one under the other, no strip. */
-    if (body.getAttribute('data-layout') === 'stacked') {
-      stage.hidden = stripArea.hidden = true;
+    function hashWork() {
+      var slug = '';
+      try { slug = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* ignore */ }
+      for (var i = 0; i < works.length; i++) if (works[i].slug === slug) return i;
+      return 0;
+    }
+
+    /* ----- Stacked: every work one under the other (Production) ----- */
+    if (layout === 'stacked') {
+      stage.hidden = true;
+      stack.parentNode.insertBefore(introEl, stack);
       var refreshers = works.map(function (w) {
         var sec = document.createElement('section');
         sec.className = 'work-block';
@@ -445,17 +445,17 @@
         h.className = 'work-title';
         h.id = 'title-' + w.slug;
         sec.setAttribute('aria-labelledby', h.id);
+        var p = document.createElement('p');
+        p.className = 'work-desc';
         var v = document.createElement('div');
-        var d = document.createElement('div');
-        d.className = 'desc-band';
-        sec.appendChild(h); sec.appendChild(v); sec.appendChild(d);
+        sec.appendChild(h); sec.appendChild(p); sec.appendChild(v);
         stack.appendChild(sec);
         var media = buildMedia(w, v);
         function refresh() {
           h.textContent = I18N.pick(w, 'title');
           var desc = I18N.pick(w, 'description');
-          d.textContent = desc;
-          d.hidden = !desc;
+          p.textContent = desc;
+          p.hidden = !desc;
           media.update();
         }
         refresh();
@@ -468,110 +468,104 @@
       return;
     }
 
-    /* One work at a time with a strip of thumbnails. */
-    var selected = null, media = null, thumbs = [];
-
-    function updateText() {
-      if (!selected) return;
-      titleEl.textContent = I18N.pick(selected, 'title');
-      var desc = I18N.pick(selected, 'description');
-      descEl.textContent = desc;
-      descEl.hidden = !desc;
-      media.update();
-      thumbs.forEach(function (t) {
-        t.title.textContent = I18N.pick(t.work, 'title');
-        if (t.img) t.img.alt = I18N.pick(t.work, 'alt');
-      });
-      strip.setAttribute('aria-label', T('strip.aria'));
-    }
-
-    function select(w, updateHash) {
-      if (selected === w) return;
-      selected = w;
-      media = buildMedia(w, viewer);
-      stage.classList.toggle('is-video', media.isVideo);
-      thumbs.forEach(function (t) {
-        t.btn.setAttribute('aria-current', t.work === w ? 'true' : 'false');
-      });
-      updateText();
-      if (updateHash && window.history && history.replaceState) {
-        history.replaceState(null, '', '#' + w.slug);
+    /* ----- Single work (Stills, Graphic Design) ----- */
+    if (layout !== 'carousel') {
+      var one = works[0];
+      var m1 = buildMedia(one, viewer);
+      function refreshOne() {
+        titleEl.textContent = I18N.pick(one, 'title');
+        var d = I18N.pick(one, 'description');
+        descEl.textContent = d;
+        descEl.hidden = !d;
+        m1.update();
       }
+      refreshOne();
+      document.addEventListener('langchange', refreshOne);
+      return;
     }
 
-    function revealThumb(w) {
-      thumbs.forEach(function (t) {
-        if (t.work !== w) return;
-        var r = t.btn.getBoundingClientRect(), s = strip.getBoundingClientRect();
-        if (r.right > s.right) strip.scrollBy({ left: r.right - s.right, behavior: 'auto' });
-        else if (r.left < s.left) strip.scrollBy({ left: r.left - s.left, behavior: 'auto' });
-      });
-    }
+    /* ----- Carousel: one work at a time, wraps around, sized to fit the screen ----- */
+    stage.hidden = true;
+    var car = document.createElement('section');
+    car.className = 'carousel';
+    car.setAttribute('aria-roledescription', 'carousel');
+    car.setAttribute('data-i18n-aria', 'car.label');
+    car.innerHTML =
+      '<div class="slide"><h2 class="work-title"></h2><div class="viewer"></div><div class="desc-band"></div></div>' +
+      '<div class="car-controls">' +
+      '<button type="button" class="car-btn car-prev" data-i18n-aria="car.prev">' + ICON.prev + '</button>' +
+      '<ul class="dots"></ul>' +
+      '<button type="button" class="car-btn car-next" data-i18n-aria="car.next">' + ICON.next + '</button></div>';
+    stack.appendChild(car);
 
-    works.forEach(function (w) {
+    var slide = qs('.slide', car), cTitle = qs('.work-title', car), cView = qs('.viewer', car),
+        cDesc = qs('.desc-band', car), controls = qs('.car-controls', car), dotsEl = qs('.dots', car);
+    var idx = -1, media = null, dots = [];
+
+    works.forEach(function (w, i) {
       var li = document.createElement('li');
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'thumb';
-      var box = document.createElement('span');
-      box.className = 'thumb-img';
-      box.style.display = 'block';
-      var im = null;
-      var thumbSrc = w.thumbnail ? mediaPath(w, w.thumbnail) : ytThumb(w.video);
-      if (thumbSrc) {
-        im = document.createElement('img');
-        im.src = thumbSrc;
-        im.width = 800; im.height = 450;
-        im.loading = 'lazy';
-        box.appendChild(im);
-      }
-      var ttl = document.createElement('span');
-      ttl.className = 'thumb-title';
-      btn.appendChild(box);
-      btn.appendChild(ttl);
-      li.appendChild(btn);
-      strip.appendChild(li);
-      thumbs.push({ work: w, btn: btn, img: im, title: ttl });
-      btn.addEventListener('click', function () { select(w, true); });
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot';
+      b.innerHTML = '<span></span>';
+      b.addEventListener('click', function () { show(i, true); });
+      li.appendChild(b);
+      dotsEl.appendChild(li);
+      dots.push(b);
     });
+    I18N.apply(car);
 
-    /* Arrows */
-    function step() {
-      var first = strip.querySelector('li');
-      var gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
-      return (first ? first.offsetWidth : 300) + gap;
+    /* Largest player that still leaves room for title, description and controls on screen. */
+    function fit() {
+      var maxW = Math.min(car.clientWidth, 1100);
+      var room = car.clientHeight - 24 - controls.offsetHeight - 16;
+      var w = maxW;
+      for (var i = 0; i < 4; i++) {
+        slide.style.width = w + 'px';
+        var chrome = slide.offsetHeight - cView.offsetHeight;
+        var next = Math.max(260, Math.min(maxW, (room - chrome) * 16 / 9));
+        if (Math.abs(next - w) < 2) break;
+        w = next;
+      }
+      slide.style.width = w + 'px';
     }
-    function scrollByDir(dir) {
+
+    function text() {
+      var w = works[idx];
+      cTitle.textContent = I18N.pick(w, 'title');
+      var d = I18N.pick(w, 'description');
+      cDesc.textContent = d;
+      cDesc.hidden = !d;
+      media.update();
+      dots.forEach(function (b, i) {
+        b.setAttribute('aria-label', I18N.pick(works[i], 'title'));
+      });
+    }
+
+    function show(i, updateHash) {
+      idx = (i + works.length) % works.length;
+      var w = works[idx];
+      media = buildMedia(w, cView);
+      dots.forEach(function (b, k) { b.setAttribute('aria-current', k === idx ? 'true' : 'false'); });
+      text();
+      fit();
+      if (updateHash && window.history && history.replaceState) history.replaceState(null, '', '#' + w.slug);
+    }
+
+    qs('.car-prev', car).addEventListener('click', function () { show(idx - 1, true); });
+    qs('.car-next', car).addEventListener('click', function () { show(idx + 1, true); });
+    car.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       var rtl = document.documentElement.dir === 'rtl';
-      strip.scrollBy({ left: dir * (rtl ? -1 : 1) * step(), behavior: reduced.matches ? 'auto' : 'smooth' });
-    }
-    function updateArrows() {
-      var fits = strip.scrollWidth <= strip.clientWidth + 1;
-      controls.style.visibility = fits ? 'hidden' : 'visible';
-      var pos = Math.abs(strip.scrollLeft);
-      prevBtn.disabled = pos <= 1;
-      nextBtn.disabled = pos + strip.clientWidth >= strip.scrollWidth - 1;
-    }
-    prevBtn.addEventListener('click', function () { scrollByDir(-1); });
-    nextBtn.addEventListener('click', function () { scrollByDir(1); });
-    strip.addEventListener('scroll', updateArrows, { passive: true });
-    window.addEventListener('resize', updateArrows);
+      var forward = (e.key === 'ArrowRight') !== rtl;
+      show(idx + (forward ? 1 : -1), true);
+    });
+    window.addEventListener('hashchange', function () { show(hashWork(), false); });
+    window.addEventListener('resize', fit);
+    document.addEventListener('langchange', function () { text(); fit(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
-    function fromHash() {
-      var slug = '';
-      try { slug = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* ignore */ }
-      for (var i = 0; i < works.length; i++) if (works[i].slug === slug) return works[i];
-      return works[0];
-    }
-    window.addEventListener('hashchange', function () { var w = fromHash(); select(w, false); revealThumb(w); });
-    document.addEventListener('langchange', function () { updateText(); updateArrows(); });
-
-    if (works.length === 1) stripArea.hidden = true;
-
-    var first = fromHash();
-    select(first, false);
-    revealThumb(first);
-    updateArrows();
+    show(hashWork(), false);
   }
 
   /* ---------- Start ---------- */

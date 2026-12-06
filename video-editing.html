@@ -11,32 +11,25 @@
 <!-- Favicon: [TO FILL: does she have a logo or mark?] -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Sans+Hebrew:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
-<script src="js/i18n.js?v=3"></script>
-<script src="js/works-data.js?v=3" defer></script>
-<script src="js/main.js?v=3" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Sans+Hebrew:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=4">
+<script src="js/i18n.js?v=4"></script>
+<script src="js/works-data.js?v=4" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </head>
-<body class="section-page" data-section="video-editing">
+<body class="section-page" data-layout="carousel" data-section="video-editing">
 <a class="skip-link" href="#main" data-i18n="skip">דלגו לתוכן</a>
 <header class="site-header" id="site-header"></header>
 <main id="main">
   <h1 class="visually-hidden" id="page-h1">עריכה ועיצוב · עריכת וידאו</h1>
   <div class="container">
-    <p class="section-intro" id="section-intro" hidden></p>
     <div class="stage" id="stage">
       <h2 class="work-title" id="work-title"></h2>
+      <p class="section-intro" id="section-intro" hidden></p>
       <div class="viewer" id="viewer"></div>
       <div class="desc-band" id="work-desc"></div>
     </div>
     <div id="stack"></div>
-    <div class="strip-area">
-      <div class="strip-controls">
-        <button type="button" class="strip-btn" id="strip-prev" data-i18n-aria="strip.prev"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="strip-btn" id="strip-next" data-i18n-aria="strip.next"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 5l7 7-7 7"/></svg></button>
-      </div>
-      <ul class="strip" id="strip"></ul>
-    </div>
   </div>
 </main>
 <footer class="site-footer" id="site-footer"></footer>

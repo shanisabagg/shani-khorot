@@ -21,7 +21,7 @@ The six section pages share one layout. Each is a small HTML file that names its
 `js/main.js` fills it from `js/works-data.js`.
 
 ## Header — desktop (≥ 900px)
-- Section pages: name at the start (links to home) · three category buttons · contact icons · language button.
+- Section pages: name at the start (links to `index.html`; bold, larger, it is the logo) · three category buttons · contact icons · language button.
   Home: same, but no name (the name is in the intro) and the header is transparent over the video.
 - Each category button opens a dropdown with its two section pages (an arrow after each).
 - On a section page, the active category button reads "Category · Section" (e.g. "צילום · וידאו")
@@ -49,40 +49,40 @@ The six section pages share one layout. Each is a small HTML file that names its
 - Nothing else between the intro and the footer.
 
 ## Section page
-Top to bottom:
-1. Title of the selected work (h2; the page h1 is visually hidden and names the section).
-2. Viewer:
-   - video works: 16:9 YouTube/Drive iframe. On desktop the title, player and description band share
-     one centered column, at most 840px wide and never taller than the screen allows
-     (`width: min(100%, 840px, (100svh - 340px) × 16/9)`), so the description is visible without
-     scrolling. On phone the player is full width.
-   - image works: a single full image, or a gallery (`images` in the data): rows of images that keep
-     their own proportions (no cropping, portrait and landscape mixed), in the listed order.
-     A gallery image can have a caption (e.g. a photo credit) shown under it.
-   - PDF works: a link to the PDF.
-   - Every image opens in a full-screen lightbox on click/Enter. The lightbox steps through all
-     images of the same work with previous/next buttons and the arrow keys (physical direction:
-     in RTL the left arrow goes to the next image), shows the caption and a counter, and closes with
-     Escape, the close button or a click on the backdrop. Focus is trapped inside and returns to the
-     image that was opened.
-3. Description band under the viewer, styled like subtitles: black band, light text, centered.
-4. Strip of thumbnails (16:9) with titles, in the set order:
-   - horizontal scroll with `scroll-snap`; on desktop about 3.5 visible, on phone about 1.5
-   - two small round arrow buttons (previous / more) that scroll by one thumbnail;
-     dimmed at the ends; hidden when everything fits
-   - in RTL the strip runs right to left and the arrows flip
-   - the selected thumbnail has a 4px dark frame and bold title; others are slightly dimmed
-   - clicking a thumbnail replaces the viewer, the title and the description.
-     Only one iframe exists at a time. Update the URL hash (`#slug`) so a work can be linked
-     directly; on load, open the work in the hash, else the first.
-5. Footer.
+`<body data-layout="...">` picks one of three layouts. The page h1 is visually hidden and names the section.
 
-### Stacked layout (Production)
-`production.html` has `data-layout="stacked"` on `<body>`. Its works (Berish, Who Used to Pray to the
-Cat) are shown one under the other on the same page, each with its title, gallery and description.
-No strip, no arrows, no tabs between them. `#slug` in the URL scrolls to that work.
-A section intro line (`SECTION_INTRO` in `works-data.js`) sits above the first title.
-A strip is also hidden whenever a section has only one work.
+### Carousel (`cinematography-video`, `directing`, `video-editing`)
+- One work at a time: title (h2), 16:9 player, description band (black, light text, centered).
+  Only one iframe exists at a time. A work with only an image (Sparks) shows the image inside the
+  same 16:9 frame, uncropped (`object-fit: contain`), and opens the lightbox.
+- Below: round previous / next buttons with one dot per work between them. It wraps around
+  (after the last work comes the first, and the reverse). No slide animation.
+  In RTL the first work and the previous button are on the right, and the arrows flip.
+  Left/Right arrow keys work when focus is inside the carousel (physical direction).
+- Fits the screen: the carousel is `100dvh` minus the header tall, and `js/main.js` (`fit()`) sizes the
+  player so title + player + description + controls are all visible without scrolling
+  (player at most 1100px wide, at least 260px). On phone the player is full width.
+- The dots are labelled with the work titles; the selected one is filled (`aria-current`).
+- `#slug` in the URL opens that work; the hash is updated on every change.
+
+### Stacked (`production`)
+All works one under the other, no arrows or tabs. Each: title, then the description as plain text
+(no band), then the gallery. A section intro line (`SECTION_INTRO` in `works-data.js`) sits above the
+first title. `#slug` scrolls to that work.
+
+### Single (`cinematography-stills`, `graphic-design`)
+Title, then the section intro text (if any) directly under it, then the gallery.
+
+### Galleries and lightbox (all image works)
+- A gallery (`images` in the data) is rows of images that keep their own proportions (no cropping,
+  portrait and landscape mixed), in the listed order. An image can have a caption (e.g. a photo credit)
+  shown under it.
+- Every image opens in a full-screen lightbox on click/Enter. It steps through all images of the same
+  work with previous/next buttons and the arrow keys (physical direction: in RTL the left arrow goes to
+  the next image), shows the caption, and shows a counter at the top center (never next to the close
+  button, which is in the top corner). Closes with Escape, the close button or a click on the
+  backdrop. Focus is trapped inside and returns to the image that was opened.
+- PDF works: a link to the PDF.
 
 ## Footer (every page)
 - Black band, one compact centered row: WhatsApp, Instagram, Facebook — small icon + label each,

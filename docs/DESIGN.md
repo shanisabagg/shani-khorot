@@ -30,7 +30,7 @@ by a 4px ink frame, or by bold weight.
 | Body, menus, descriptions | weight 400–500 | weight 400 |
 
 - Language button only: **JetBrains Mono**, 13–14px.
-- Load: Archivo `wdth,wght@62..125,300..800`; IBM Plex Sans Hebrew `300;400;600`; JetBrains Mono `400`.
+- Load: Archivo `wdth,wght@62..125,300..800`; IBM Plex Sans Hebrew `300;400;600;700`; JetBrains Mono `400`.
 
 ### Sizes
 | Element | Desktop EN | Desktop HE | Phone |
@@ -38,6 +38,7 @@ by a 4px ink frame, or by bold weight.
 | Home name | 64px | 68px | EN 34px / HE 48px |
 | Home category line | 15px, tracking 0.08em | 17px | EN 13px / HE 17px |
 | Menu items | 15px | 16px | 18px in the menu panel |
+| Name in header (logo) | EN 17px, weight 800, width 125%, uppercase | HE 26px, weight 700 | HE 22px / EN 14px |
 | Work title (h2) | 34px (40px × 0.85, wide uppercase) | 40px | HE 24px / EN 22px |
 | Description band | 21px, line-height 1.65 | same | 17px |
 | Thumbnail titles | 15px | 16px | 15px |
