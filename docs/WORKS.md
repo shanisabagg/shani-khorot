@@ -253,8 +253,8 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** עריכה.
-- **description_en:** Editing.
+- **description_he:** עריכת קליפ יום הולדת 60.
+- **description_en:** Editing of the 60th birthday clip.
 
 ---
 
@@ -267,8 +267,8 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** תרגיל במסגרת הלימודים.
-- **description_en:** Exercise as part of the studies.
+- **description_he:** וידיאו ארט - תרגיל במסגרת הלימודים.
+- **description_en:** Video art - exercise as part of the studies.
 
 ---
 
@@ -281,8 +281,8 @@ noun form and never in the first person ("צילום…", "עריכת…", "הפ
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** תרגיל קצר במסגרת הלימודים.
-- **description_en:** Short exercise as part of the studies.
+- **description_he:** הביתה - תרגיל קצר במסגרת הלימודים.
+- **description_en:** Home - short exercise as part of the studies.
 
 ---
 
