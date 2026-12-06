@@ -222,8 +222,8 @@ Tip: the site no longer shows "my role" or credits, so open each description wit
   - 08.jpg — alt_he: מוניטור מציג גבר בחולצה תכולה מחזיק קלפר / alt_en: A monitor showing a man in a light-blue shirt holding a clapperboard
 - **pdf:** none
 - **thumbnail:** thumb.jpg
-- **description_he:** הפקתי את הסרט. זוכה פרס הצילום הטוב ביותר לשנת 2026, תחרות קולנוע דרום חדש.
-- **description_en:** I produced the film. Winner of Best Cinematography 2026, New South Cinema competition.
+- **description_he:** הפקת הסרט. זוכה פרס הצילום הטוב ביותר לשנת 2026, תחרות קולנוע דרום חדש.
+- **description_en:** Film production. Winner of Best Cinematography 2026, New South Cinema competition.
 
 ---
 
