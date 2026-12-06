@@ -38,7 +38,7 @@ by a 4px ink frame, or by bold weight.
 | Home name | 64px | 68px | EN 34px / HE 48px |
 | Home category line | 15px, tracking 0.08em | 17px | EN 13px / HE 17px |
 | Menu items | 15px | 16px | 18px in the menu panel |
-| Work title (h2) | 64px | 64px | 30px |
+| Work title (h2) | 34px (40px × 0.85, wide uppercase) | 40px | HE 24px / EN 22px |
 | Description band | 21px, line-height 1.65 | same | 17px |
 | Thumbnail titles | 15px | 16px | 15px |
 | Footer links | 15px | 15px | 15px |

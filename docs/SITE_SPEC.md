@@ -51,9 +51,20 @@ The six section pages share one layout. Each is a small HTML file that names its
 ## Section page
 Top to bottom:
 1. Title of the selected work (h2; the page h1 is visually hidden and names the section).
-2. Viewer, full content width:
-   - video sections: 16:9 YouTube/Drive iframe
-   - Stills / Graphic Design: the full image (or a PDF link if the work is a PDF)
+2. Viewer:
+   - video works: 16:9 YouTube/Drive iframe. On desktop the title, player and description band share
+     one centered column, at most 840px wide and never taller than the screen allows
+     (`width: min(100%, 840px, (100svh - 340px) × 16/9)`), so the description is visible without
+     scrolling. On phone the player is full width.
+   - image works: a single full image, or a gallery (`images` in the data): rows of images that keep
+     their own proportions (no cropping, portrait and landscape mixed), in the listed order.
+     A gallery image can have a caption (e.g. a photo credit) shown under it.
+   - PDF works: a link to the PDF.
+   - Every image opens in a full-screen lightbox on click/Enter. The lightbox steps through all
+     images of the same work with previous/next buttons and the arrow keys (physical direction:
+     in RTL the left arrow goes to the next image), shows the caption and a counter, and closes with
+     Escape, the close button or a click on the backdrop. Focus is trapped inside and returns to the
+     image that was opened.
 3. Description band under the viewer, styled like subtitles: black band, light text, centered.
 4. Strip of thumbnails (16:9) with titles, in the set order:
    - horizontal scroll with `scroll-snap`; on desktop about 3.5 visible, on phone about 1.5
@@ -65,6 +76,13 @@ Top to bottom:
      Only one iframe exists at a time. Update the URL hash (`#slug`) so a work can be linked
      directly; on load, open the work in the hash, else the first.
 5. Footer.
+
+### Stacked layout (Production)
+`production.html` has `data-layout="stacked"` on `<body>`. Its works (Berish, Who Used to Pray to the
+Cat) are shown one under the other on the same page, each with its title, gallery and description.
+No strip, no arrows, no tabs between them. `#slug` in the URL scrolls to that work.
+A section intro line (`SECTION_INTRO` in `works-data.js`) sits above the first title.
+A strip is also hidden whenever a section has only one work.
 
 ## Footer (every page)
 - Black band, one compact centered row: WhatsApp, Instagram, Facebook — small icon + label each,

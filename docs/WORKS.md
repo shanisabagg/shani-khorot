@@ -7,8 +7,8 @@ Do not write anything that is not true or that you cannot back up.
 Sections (use the exact words; a work can be in more than one):
 `cinematography-video` · `cinematography-stills` · `directing` · `production` · `video-editing` · `graphic-design`
 
-Tip: the site no longer shows "my role" or credits, so open each description with what you did
-("צילמתי…", "ביימתי…", "ערכתי…"). Otherwise a visitor cannot tell.
+Tip: the site no longer shows "my role" or credits, so open each description with the role, in
+noun form and never in the first person ("צילום…", "עריכת…", "הפקת…"). Otherwise a visitor cannot tell.
 
 ---
 
@@ -38,22 +38,22 @@ Tip: the site no longer shows "my role" or credits, so open each description wit
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** צילמתי את הסרט.
-- **description_en:** I shot the film.
+- **description_he:** צילום סרט קצר, שנה ב׳, מכללת ספיר.
+- **description_en:** Cinematography of a short film, year 2, Sapir College.
 
 ---
 
-## 2. Short Birthday Clip
+## 2. Birthday Clip
 - **slug:** birthday-clip
 - **sections:** cinematography-video
-- **title_he:** קליפ יום הולדת קצר
-- **title_en:** Short Birthday Clip
+- **title_he:** קליפ יום הולדת
+- **title_en:** Birthday Clip
 - **video:** https://youtu.be/H3_jfKZ7248
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** צילמתי את הקליפ.
-- **description_en:** I shot the clip.
+- **description_he:** צילום.
+- **description_en:** Cinematography.
 
 ---
 
@@ -66,8 +66,8 @@ Tip: the site no longer shows "my role" or credits, so open each description wit
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** הייתי צלמת שנייה בפרויקט הראשון מתוך שלוש.
-- **description_en:** I was second camera operator on the first of three projects.
+- **description_he:** צלמת שנייה, צילום לייב אקשן מחרוזת יוונית, פרויקט ראשון מתוך שלוש.
+- **description_en:** Second camera operator, live-action shoot of Greek Medley, first of three projects.
 
 ---
 
@@ -193,11 +193,14 @@ Tip: the site no longer shows "my role" or credits, so open each description wit
 - **title_he:** בעריש
 - **title_en:** Berish
 - **video:** none
-- **images (in this order, folder assets/images/beris/):** 01.jpg, 02.jpg, 03.jpg, 04.jpg
+- **images (in this order, folder assets/images/beris/):** 01.jpg, 02.jpg, 03.jpg, 04.jpg, 05.jpg, 06.jpg, 07.jpg
   - 01.jpg — alt_he: פוסטר הסרט "בעריש": גבר בבגדים שחורים עם עיניים עצומות, מאחוריו חסידים / alt_en: Poster of the film "Berish": a man in black with closed eyes, Hasidic men behind him
   - 02.jpg — alt_he: צוות מביט במוניטור, מאחוריו קבוצת גברים בכובעים שחורים / alt_en: Crew watching a monitor, a group of men in black hats behind it
   - 03.jpg — alt_he: מוניטור מציג סצנה, ברקע גברים בכובעים שחורים / alt_en: A monitor showing a scene, men in black hats in the background
   - 04.jpg — alt_he: תצלום שחור-לבן של פתח מקושת ואדם עומד בחדר מרוצף / alt_en: Black-and-white photo of an arched doorway and a person standing in a tiled room / caption: צילום: חיים אוחיון | Photo: Haim Ohayon
+  - 05.jpg — alt_he: גבר מחייך יושב על כיסא עם אוזניות במסדרון מקושת, כבלים וציוד סביבו / alt_en: Smiling man seated on a chair wearing headphones in an arched corridor, cables and equipment around him
+  - 06.jpg — alt_he: צוות עומד סביב שולחן בבית כנסת, מוניטור בצד שמאל / alt_en: Crew standing around a table in a synagogue, a monitor at the side
+  - 07.jpg — alt_he: צוות ומוניטור במסדרון מקושת בתאורה עמומה / alt_en: Crew and a monitor in an arched corridor in dim light
 - **pdf:** none
 - **thumbnail:** thumb.jpg
 - **description_he:** זוכה פרס ההפקה הטובה ביותר לשנת 2026, תחרות קולנוע דרום חדש.
@@ -236,8 +239,8 @@ Tip: the site no longer shows "my role" or credits, so open each description wit
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** ערכתי סרטון וידיאו ארט.
-- **description_en:** I edited a video art piece.
+- **description_he:** עריכת סרטון וידיאו ארט.
+- **description_en:** Editing of a video art piece.
 
 ---
 
@@ -250,8 +253,8 @@ Tip: the site no longer shows "my role" or credits, so open each description wit
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** ערכתי את הקליפ.
-- **description_en:** I edited the clip.
+- **description_he:** עריכה.
+- **description_en:** Editing.
 
 ---
 
@@ -264,8 +267,8 @@ Tip: the site no longer shows "my role" or credits, so open each description wit
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** ערכתי תרגיל במסגרת הלימודים.
-- **description_en:** I edited an exercise as part of my studies.
+- **description_he:** תרגיל במסגרת הלימודים.
+- **description_en:** Exercise as part of the studies.
 
 ---
 
@@ -278,8 +281,8 @@ Tip: the site no longer shows "my role" or credits, so open each description wit
 - **image:** none
 - **pdf:** none
 - **thumbnail:** none (YouTube thumbnail is used)
-- **description_he:** ערכתי תרגיל קצר במסגרת הלימודים.
-- **description_en:** I edited a short exercise as part of my studies.
+- **description_he:** תרגיל קצר במסגרת הלימודים.
+- **description_en:** Short exercise as part of the studies.
 
 ---
 
