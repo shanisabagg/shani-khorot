@@ -216,6 +216,12 @@
     return null;
   }
 
+  /* YouTube poster frame, used when a work has no thumbnail file of its own. */
+  function ytThumb(url) {
+    var m = (url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})/);
+    return m ? 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg' : '';
+  }
+
   function initSection() {
     var viewer = qs('#viewer'), titleEl = qs('#work-title'), descEl = qs('#work-desc'),
         strip = qs('#strip'), prevBtn = qs('#strip-prev'), nextBtn = qs('#strip-next'),
@@ -226,7 +232,16 @@
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var selected = null;
     var iframe = null, img = null;
+    var gallery = [];
     var thumbs = [];
+    var introEl = qs('#section-intro');
+
+    function updateIntro() {
+      var i = (window.SECTION_INTRO || {})[current];
+      introEl.textContent = i ? i[I18N.lang] : '';
+      introEl.hidden = !i;
+    }
+    updateIntro();
 
     if (!works.length) {
       titleEl.hidden = viewer.hidden = descEl.hidden = true;
@@ -245,6 +260,7 @@
     function buildViewer(w) {
       viewer.textContent = '';
       iframe = img = null;
+      gallery = [];
       var src = parseVideo(w.video);
       if (src) {
         viewer.className = 'viewer viewer-video';
@@ -254,6 +270,33 @@
         iframe.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
         iframe.allowFullscreen = true;
         viewer.appendChild(iframe);
+        return;
+      }
+      if (w.images && w.images.length) {
+        viewer.className = 'viewer viewer-gallery';
+        var ul = document.createElement('ul');
+        ul.className = 'gallery';
+        w.images.forEach(function (it) {
+          var li = document.createElement('li');
+          var ar = it.w / it.h;
+          li.style.flexGrow = String(Math.round(ar * 100));
+          li.style.flexBasis = 'calc(var(--gallery-row) * ' + ar.toFixed(4) + ')';
+          var fig = document.createElement('figure');
+          var im = document.createElement('img');
+          im.src = mediaPath(w, it.file);
+          im.width = it.w; im.height = it.h;
+          im.loading = 'lazy';
+          fig.appendChild(im);
+          var cap = null;
+          if (it.caption_he) {
+            cap = document.createElement('figcaption');
+            fig.appendChild(cap);
+          }
+          li.appendChild(fig);
+          ul.appendChild(li);
+          gallery.push({ item: it, img: im, cap: cap });
+        });
+        viewer.appendChild(ul);
         return;
       }
       if (w.image) {
@@ -290,6 +333,10 @@
       descEl.hidden = !desc;
       if (iframe) iframe.title = T('viewer.iframe') + title;
       if (img) img.alt = I18N.pick(selected, 'alt');
+      gallery.forEach(function (g) {
+        g.img.alt = I18N.pick(g.item, 'alt');
+        if (g.cap) g.cap.textContent = I18N.pick(g.item, 'caption');
+      });
       thumbs.forEach(function (t) {
         t.title.textContent = I18N.pick(t.work, 'title');
         if (t.img) t.img.alt = I18N.pick(t.work, 'alt');
@@ -328,9 +375,10 @@
       box.className = 'thumb-img';
       box.style.display = 'block';
       var im = null;
-      if (w.thumbnail) {
+      var thumbSrc = w.thumbnail ? mediaPath(w, w.thumbnail) : ytThumb(w.video);
+      if (thumbSrc) {
         im = document.createElement('img');
-        im.src = mediaPath(w, w.thumbnail);
+        im.src = thumbSrc;
         im.width = 800; im.height = 450;
         im.loading = 'lazy';
         box.appendChild(im);
@@ -374,7 +422,9 @@
       return works[0];
     }
     window.addEventListener('hashchange', function () { var w = fromHash(); select(w, false); revealThumb(w); });
-    document.addEventListener('langchange', function () { updateText(); updateArrows(); });
+    document.addEventListener('langchange', function () { updateText(); updateIntro(); updateArrows(); });
+
+    if (works.length === 1) qs('.strip-area').hidden = true;
 
     var first = fromHash();
     select(first, false);
